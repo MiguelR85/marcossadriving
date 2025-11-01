@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lessons · Marcossa Driving School — Book via WhatsApp</title>
+  <meta name="theme-color" content="#2e004f" />
+  <style>
+    :root{--bg:#0b0012;--muted:#d9cfe6;--gold:#f5c518;--white:#fff;--purple:#2e004f}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Roboto,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,var(--bg),#12001a);color:var(--white);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1100px;margin:28px auto;padding:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .card{background:rgba(255,255,255,0.03);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    h1{font-family:Orbitron,system-ui;color:var(--gold);margin:0 0 10px}
+    p{color:var(--muted);margin:0 0 10px}
+    .inline-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+    input[type="number"]{width:84px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white)}
+    button{background:var(--gold);color:#2e004f;border:none;padding:8px 12px;border-radius:8px;font-weight:800;cursor:pointer}
+    .btn-wa{background:#25D366;color:#062e1f;border:none;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Navigation styles */
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03));border:1px solid rgba(255,255,255,0.02);margin-bottom:18px;position:relative}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(90deg,var(--gold),#ffd57a);display:grid;place-items:center;color:var(--purple);font-weight:800;font-family:Orbitron}
+    .brand-title{font-family:Orbitron;color:var(--gold);font-weight:800}
+    .menu{display:flex;gap:12px;align-items:center}
+    .menu a{color:var(--muted);padding:8px 10px;border-radius:8px;font-weight:600}
+    .menu a.active{color:var(--gold);background:rgba(245,197,24,0.06)}
+    .cta .btn{background:var(--gold);color:var(--purple);padding:8px 12px;border-radius:10px;border:none;font-weight:800;cursor:pointer}
+    .menu-toggle{display:none;background:transparent;border:none;font-size:24px;color:var(--muted);cursor:pointer}
+    @media(max-width:720px){
+      .menu-toggle{display:block}
+      .menu{display:none;flex-direction:column;gap:10px;position:absolute;top:60px;right:12px;background:rgba(0,0,0,0.6);padding:12px;border-radius:10px;z-index:10}
+      .menu.open{display:flex}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation (unchanged look) -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="brand">
+      <div class="logo">M</div>
+      <div class="brand-title">MARCOSSA</div>
+    </div>
+
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+    <div class="menu" id="menu" role="menubar" aria-label="Primary">
+      <a href="index.html" role="menuitem">Home</a>
+      <a href="lp.html" role="menuitem">Lessons</a>
+      <a href="bp.html" role="menuitem" class="active">Booking</a>
+      <a href="a.html" role="menuitem">About</a>
+      <a href="cp.html" role="menuitem" target="_blank" rel="noopener">Contact</a>
+    </div>
+
+    <div class="cta">
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header>
+      <h1>Lessons & Pricing</h1>
+      <p class="small">Click Book to open WhatsApp with a ready message. The message will be sent to Marcossa's WhatsApp number for confirmation and payment instructions.</p>
+    </header>
+
+    <section class="grid" aria-label="Lessons">
+      <!-- Small vehicle -->
+      <div class="card">
+        <h3>Small vehicle lessons</h3>
+        <p class="small">Progressive practical lessons for new drivers</p>
+        <p class="small"><strong>Unit price:</strong> $4 per session</p>
+
+        <div class="inline-row">
+          <label class="small" for="qty-small">Sessions</label>
+          <input id="qty-small" type="number" min="1" value="1" />
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="book-btn" 
+                  data-service="Small Vehicle"
+                  data-price="4"
+                  data-unit="USD"
+                  data-qty-input="qty-small">Book (WhatsApp)</button>
+          <button class="btn-wa wa-btn" 
+                  data-service="Small Vehicle"
+                  data-price="4"
+                  data-unit="USD"
+                  data-qty-input="qty-small">Quick WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Truck -->
+      <div class="card">
+        <h3>Truck lessons</h3>
+        <p class="small">Instruction for medium/heavy goods vehicles</p>
+        <p class="small"><strong>Unit price:</strong> $6 per session</p>
+
+        <div class="inline-row">
+          <label class="small" for="qty-truck">Sessions</label>
+          <input id="qty-truck" type="number" min="1" value="1" />
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="book-btn" 
+                  data-service="Truck"
+                  data-price="6"
+                  data-unit="USD"
+                  data-qty-input="qty-truck">Book (WhatsApp)</button>
+          <button class="btn-wa wa-btn" 
+                  data-service="Truck"
+                  data-price="6"
+                  data-unit="USD"
+                  data-qty-input="qty-truck">Quick WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Bus -->
+      <div class="card">
+        <h3>Bus lessons</h3>
+        <p class="small">Passenger vehicle training and route practice</p>
+        <p class="small"><strong>Unit price:</strong> $10 per session</p>
+
+        <div class="inline-row">
+          <label class="small" for="qty-bus">Sessions</label>
+          <input id="qty-bus" type="number" min="1" value="1" />
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="book-btn" 
+                  data-service="Bus"
+                  data-price="10"
+                  data-unit="USD"
+                  data-qty-input="qty-bus">Book (WhatsApp)</button>
+          <button class="btn-wa wa-btn" 
+                  data-service="Bus"
+                  data-price="10"
+                  data-unit="USD"
+                  data-qty-input="qty-bus">Quick WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Oral theory -->
+      <div class="card">
+        <h3>Oral theory lessons</h3>
+        <p class="small">Theory, hazard perception and test strategy</p>
+        <p class="small"><strong>Unit price:</strong> $10 per session</p>
+
+        <div class="inline-row">
+          <label class="small" for="qty-oral">Sessions</label>
+          <input id="qty-oral" type="number" min="1" value="1" />
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="book-btn" 
+                  data-service="Oral Theory"
+                  data-price="10"
+                  data-unit="USD"
+                  data-qty-input="qty-oral">Book (WhatsApp)</button>
+          <button class="btn-wa wa-btn" 
+                  data-service="Oral Theory"
+                  data-price="10"
+                  data-unit="USD"
+                  data-qty-input="qty-oral">Quick WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Retest (price TBC) -->
+      <div class="card">
+        <h3>Retest</h3>
+        <p class="small">If you need to retake a practical test — price to be confirmed</p>
+        <p class="small"><em>Amount to be confirmed</em></p>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="book-btn" 
+                  data-service="Retest"
+                  data-qty-input="">Ask Retest (WhatsApp)</button>
+          <button class="btn-wa wa-btn" 
+                  data-service="Retest"
+                  data-qty-input="">Quick WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Combo package -->
+      <div class="card">
+        <h3>Combo package — Small vehicle</h3>
+        <p class="small">10 lessons, Green Book for V.I.D, car hire, V.I.D booking, and free oral lessons</p>
+        <p class="small"><strong>Price:</strong> $250</p>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="book-btn" 
+                  data-service="Combo Package"
+                  data-price="250"
+                  data-unit="USD"
+                  data-qty-input="">Book Combo (WhatsApp)</button>
+          <button class="btn-wa wa-btn" 
+                  data-service="Combo Package"
+                  data-price="250"
+                  data-unit="USD"
+                  data-qty-input="">Quick WhatsApp</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Menu toggle only — no other behaviour changed
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        menu.classList.toggle('open');
+      });
+      // close menu when a menu link is clicked (mobile)
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+    }
+
+    // Your WhatsApp business/account number (international format without +)
+    const SCHOOL_PHONE = '263717981339';
+
+    // Safe integer parsing
+    function safeInt(v, fallback=1){
+      const n = parseInt(String(v || ''), 10);
+      return Number.isFinite(n) && n > 0 ? n : fallback;
+    }
+
+    // Build booking message that the user will send to your WhatsApp
+    function buildBookingMessage({ service, qty, price, unit }) {
+      const unitPriceText = price ? (price + (unit ? ' ' + unit : '')) : 'Amount to be confirmed';
+      const qtyNum = safeInt(qty, 1);
+      const totalText = (price && !isNaN(Number(price))) ? (Number(price) * qtyNum) + (unit ? ' ' + unit : '') : unitPriceText;
+
+      return [
+        'Marcossa Driving School booking request:',
+        'Service: ' + (service || '—'),
+        'Quantity: ' + qtyNum,
+        'Unit price: ' + unitPriceText,
+        'Total: ' + totalText,
+        'Preferred date & time: [please enter]',
+        'Full name: [please enter]',
+        'Phone (WhatsApp): [please enter]',
+        '',
+        'Please confirm availability and payment instructions.'
+      ].join('\n');
+    }
+
+    // Try whatsapp:// first (native app / WhatsApp Desktop), fallback to wa.me
+    function openWhatsAppWithMessage(message){
+      const encoded = encodeURIComponent(message);
+      const appUrl = 'whatsapp://send?phone=' + SCHOOL_PHONE + '&text=' + encoded;
+      const webUrl = 'https://wa.me/' + SCHOOL_PHONE + '&text=' + encoded;
+
+      try { window.location.href = appUrl; } catch (e) {}
+      setTimeout(() => { window.open(webUrl, '_blank'); }, 700);
+    }
+
+    // Hook buttons: Book (whatsapp) and Quick WhatsApp
+    document.querySelectorAll('.book-btn, .wa-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const service = btn.dataset.service || '';
+        const price = btn.dataset.price || '';
+        const unit = btn.dataset.unit || '';
+        const qtyInputId = btn.dataset.qtyInput;
+        let qty = 1;
+        if (qtyInputId) {
+          const el = document.getElementById(qtyInputId);
+          if (el && el.value) qty = safeInt(el.value, 1);
+        }
+
+        const message = buildBookingMessage({ service, qty, price, unit });
+        openWhatsAppWithMessage(message);
+      });
+    });
+  </script>
+</body>
+</html>

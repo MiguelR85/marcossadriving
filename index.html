@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marcossa Driving School</title>
+  <meta name="theme-color" content="#2e004f" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --purple:#2e004f;
+      --gold:#f5c518;
+      --white:#ffffff;
+      --muted:#d9cfe6;
+      --bg:linear-gradient(180deg,#12001a,#0b0012);
+      --card: rgba(255,255,255,0.03);
+      --radius:12px;
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:20px}
+
+    /* Top navigation */
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03));border:1px solid rgba(255,255,255,0.02);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--gold),#ffd57a);display:grid;place-items:center;color:var(--purple);font-weight:800;font-family:Orbitron}
+    .brand .title{font-family:Orbitron;color:var(--gold);font-weight:800;font-size:18px}
+    .menu{display:flex;gap:14px;align-items:center}
+    .menu a{padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:600}
+    .menu a.active{color:var(--gold);background:rgba(245,197,24,0.06)}
+    .cta{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--gold);color:var(--purple);padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:800}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--gold);font-weight:700}
+
+    /* Responsive small screens: menu collapse into hamburger */
+    .hamburger{display:none;background:transparent;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+    @media(max-width:880px){
+      .menu{display:none}
+      .hamburger{display:block}
+    }
+
+    header{margin:18px 0 28px;text-align:center}
+    header .brand-hero{font-family:Orbitron;color:var(--gold);font-size:34px;font-weight:800;margin-bottom:6px}
+    header p.lead{color:var(--muted);margin:0;font-size:15px}
+
+    /* central cards */
+    .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-bottom:48px}
+    .card-link{flex:1 1 240px;max-width:320px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,0.05);border-radius:var(--radius);padding:20px;text-align:center;transition:transform .18s ease;min-height:160px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+    .card:hover{transform:translateY(-6px)}
+    .card .icon{font-size:36px}
+    .card h2{font-family:Orbitron;color:var(--gold);margin:0;font-size:18px}
+    .card p{color:var(--muted);margin:0;font-size:14px}
+
+    /* Why Marcossa */
+    #why{margin-top:36px}
+    #why .intro{text-align:center;margin-bottom:18px}
+    #why h2{font-family:Orbitron;color:var(--gold);margin:0 0 6px;font-size:22px}
+    #why p{color:var(--muted);margin:0;font-size:15px}
+    .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}
+    .card-why{background:var(--card);border:1px solid rgba(255,255,255,0.05);border-radius:var(--radius);padding:18px}
+    .card-why h3{font-family:Orbitron;color:var(--gold);margin:0 0 8px;font-size:18px}
+    .card-why p,.card-why ul{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+    .card-why ul{padding-left:18px}
+
+    footer{margin-top:48px;text-align:center;color:var(--muted);font-size:13px;padding-bottom:20px}
+
+    /* mobile menu drawer */
+    .drawer{position:fixed;inset:0;display:none;z-index:999;background:rgba(0,0,0,0.6);align-items:flex-start;justify-content:flex-end}
+    .drawer .panel{width:260px;height:100%;background:linear-gradient(180deg,#0b0012,#12001a);padding:18px;border-left:1px solid rgba(255,255,255,0.03)}
+    .drawer a{display:block;padding:10px;border-radius:8px;color:var(--muted);margin-bottom:6px}
+    .drawer a.active{color:var(--gold);background:rgba(245,197,24,0.06)}
+
+    @media(max-width:640px){
+      .card{min-height:140px;padding:16px}
+      header .brand-hero{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <div class="brand" aria-hidden="false">
+        <div class="logo">M</div>
+        <div class="title">MARCOSSA</div>
+      </div>
+
+      <div class="menu" id="menu">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="lp.html">Lessons</a>
+        <a href="bp.html">Booking</a>
+        <a href="a.html">About</a>
+        <a href="cp.html" target="_blank" rel="noopener noreferrer">Contact</a>
+      </div>
+
+      <div class="cta">
+        <button class="hamburger" id="hamburger" aria-label="Open menu">⚙️</button>
+      </div>
+    </nav>
+
+    <!-- Mobile drawer -->
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <div class="panel" role="menu" aria-label="Mobile menu">
+        <button id="closeDrawer" style="background:transparent;border:0;color:var(--muted);font-size:18px;margin-bottom:12px;cursor:pointer">Close ✕</button>
+        <a href="index.html" class="active">Home</a>
+        <a href="lp.html">Lessons</a>
+        <a href="bp.html">Booking</a>
+        <a href="a.html">About</a>
+        <a href="cp.html" target="_blank" rel="noopener noreferrer">Contact</a>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header>
+      <div class="brand-hero">MARCOSSA DRIVING</div>
+      <p class="lead">Confidence. Control. Independence. Start your journey with us today.<br>Your First Gear to Freedom</br></p>
+    </header>
+
+    <!-- Centralized three cards -->
+    <section class="grid" aria-label="Main actions">
+      <a href="lp.html" class="card-link" aria-label="Lessons">
+        <div class="card" role="group" aria-labelledby="lessonsTitle">
+          <div class="icon" aria-hidden="true">🚗</div>
+          <h2 id="lessonsTitle">Lessons</h2>
+          <p>Explore driving courses, check durations, and book instantly.</p>
+        </div>
+      </a>
+
+      <a href="bp.html" class="card-link" aria-label="Booking">
+        <div class="card" role="group" aria-labelledby="bookingTitle">
+          <div class="icon" aria-hidden="true">📅</div>
+          <h2 id="bookingTitle">Booking</h2>
+          <p>Choose your date, time, vehicle, and instructor. Flexible and fast.</p>
+        </div>
+      </a>
+
+      <a href="cp.html" class="card-link" aria-label="Contact">
+        <div class="card" role="group" aria-labelledby="contactTitle">
+          <div class="icon" aria-hidden="true">💬</div>
+          <h2 id="contactTitle">Contact</h2>
+          <p>Message us on WhatsApp for help, questions, or custom requests.</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- Why Marcossa -->
+    <section id="why" aria-labelledby="whyTitle">
+      <div class="intro">
+        <h2 id="whyTitle">Why Marcossa?</h2>
+        <p>We’re not just a driving school — we’re your launchpad to confidence, control, and independence.</p>
+      </div>
+
+      <div class="why-grid" role="list">
+        <!-- Courses -->
+        <div class="card-why" role="listitem" aria-labelledby="coursesTitle">
+          <div style="font-size:26px;margin-bottom:8px" aria-hidden="true">📚</div>
+          <h3 id="coursesTitle">Courses for Every Driver</h3>
+          <p style="margin-bottom:10px">Whether you're starting from scratch or brushing up, we’ve got a course tailored for you:</p>
+          <ul>
+            <li><strong>Beginner Course:</strong> Learn clutch control, safe starts, basic maneuvers, hill starts, parking and reversing, and city driving fundamentals across structured sessions (recommended 6 weeks).</li>
+            <li><strong>Refresher Course:</strong> Short targeted sessions focused on rebuilding confidence, correcting habits, route familiarization, and preparing for retests or returning drivers.</li>
+            <li><strong>Oral Theory Course:</strong> Guided theory lessons covering road signs, rules, examiner expectations, and test techniques — ideal for first-time test takers.</li>
+          </ul>
+        </div>
+
+        <!-- Instructors -->
+        <div class="card-why" role="listitem" aria-labelledby="instructorsTitle">
+          <div style="font-size:26px;margin-bottom:8px" aria-hidden="true">🧑‍🏫</div>
+          <h3 id="instructorsTitle">Experienced Instructors</h3>
+          <p>Our instructors include senior trainers, and commercial specialists. Each instructor follows a consistent coaching plan, adapts to learner pace, and provides clear, actionable feedback after every session.</p>
+        </div>
+
+        <!-- Flexible Booking -->
+        <div class="card-why" role="listitem" aria-labelledby="bookingWhyTitle">
+          <div style="font-size:26px;margin-bottom:8px" aria-hidden="true">📅</div>
+          <h3 id="bookingWhyTitle">Flexible Booking</h3>
+          <p>Book any start time between <strong>06:00</strong> and <strong>18:00</strong>. Our system supports flexible start minutes  and variable durations. Book online, message via WhatsApp, or walk in — we’ll confirm availability quickly.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Marcossa Driving School • Chitungwiza, Harare
+    </footer>
+  </div>
+
+  <script>
+    // Mobile drawer controls
+    const hamburger = document.getElementById('hamburger');
+    const drawer = document.getElementById('drawer');
+    const closeDrawer = document.getElementById('closeDrawer');
+    hamburger.addEventListener('click', () => {
+      drawer.style.display = 'flex';
+      drawer.setAttribute('aria-hidden','false');
+    });
+    closeDrawer.addEventListener('click', () => {
+      drawer.style.display = 'none';
+      drawer.setAttribute('aria-hidden','true');
+    });
+    // close drawer when clicking outside panel
+    drawer.addEventListener('click', (e) => {
+      if(e.target === drawer){ drawer.style.display = 'none'; drawer.setAttribute('aria-hidden','true'); }
+    });
+
+    // Highlight active links (basic)
+    document.querySelectorAll('.menu a, .drawer a').forEach(a => {
+      try{
+        if(a.href === window.location.href || (a.getAttribute('href') === '/' && window.location.pathname === '/')) a.classList.add('active');
+      }catch(e){}
+    });
+  </script>
+  <!-- Simple footer — paste near end of <body> -->
+<footer style="background:linear-gradient(180deg,#0b0012,#12001a);color:#ffffff;padding:20px 16px;border-top:1px solid rgba(255,255,255,0.03);font-family:Inter,system-ui,Roboto,Arial,sans-serif">
+  <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:12px;min-width:200px">
+      <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(90deg,#f5c518,#ffd57a);display:grid;place-items:center;color:#2e004f;font-weight:800;font-family:Orbitron">
+        M
+      </div>
+      <div>
+        <div style="font-family:Orbitron;color:#f5c518;font-weight:800;letter-spacing:0.4px">Marcossa Driving</div>
+        <div style="color:#d9cfe6;font-size:13px">Chitungwiza, Harare</div>
+      </div>
+    </div>
+
+    <nav aria-label="Footer navigation" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <a href="index.html" style="color:#d9cfe6;text-decoration:none;font-weight:600;padding:6px 8px;border-radius:8px">Home</a>
+      <a href="lp.html" style="color:#d9cfe6;text-decoration:none;font-weight:600;padding:6px 8px;border-radius:8px">Lessons</a>
+      <a href="bp.html" style="color:#d9cfe6;text-decoration:none;font-weight:600;padding:6px 8px;border-radius:8px">Book</a>
+      <a href="a.html" style="color:#d9cfe6;text-decoration:none;font-weight:600;padding:6px 8px;border-radius:8px">About</a>
+      <a href="cp.html" target="_blank" rel="noopener noreferrer" style="color:#d9cfe6;text-decoration:none;font-weight:600;padding:6px 8px;border-radius:8px">Contact</a>
+    </nav>
+
+    <div style="min-width:200px;text-align:right">
+      <div style="color:#d9cfe6;font-size:13px">Mon–Sat • 06:00 — 18:00</div>
+      <div style="color:#d9cfe6;font-size:13px;margin-top:6px">© Marcossa Driving School <span style="color:#f5c518">2025</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Small responsive tweak (optional, paste into your CSS) -->
+<style>
+  @media(max-width:720px){
+    footer div[style*="max-width:1100px"]{flex-direction:column;align-items:flex-start}
+    footer nav{order:3;width:100%;display:flex;justify-content:flex-start;gap:8px;margin-top:8px}
+    footer > div > div[style*="text-align:right"]{text-align:left;margin-top:8px}
+  }
+</style>
+
+</body>
+</html>
